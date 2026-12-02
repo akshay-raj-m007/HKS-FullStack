@@ -35,6 +35,22 @@ const schema = z.object({
     .min(1000)
     .max(18000)
     .default(8500),
+  // Owner analytics. Everything is off unless explicitly configured.
+  ANALYTICS_ENABLED: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
+  ADMIN_DASHBOARD_CODE: z.string().max(200).default(""),
+  ANALYTICS_RETENTION_DAYS: z.coerce.number().int().min(1).max(365).default(90),
+  IP_LOOKUP_PROVIDER: z.enum(["none", "ipwhois"]).default("none"),
+  MIXPANEL_TOKEN: z.string().max(100).default(""),
+  MIXPANEL_API_HOST: z
+    .enum([
+      "https://api.mixpanel.com",
+      "https://api-eu.mixpanel.com",
+      "https://api-in.mixpanel.com",
+    ])
+    .default("https://api.mixpanel.com"),
 });
 export const env = schema.parse(process.env);
 if (

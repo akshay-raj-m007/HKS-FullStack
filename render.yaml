@@ -32,3 +32,11 @@ services:
         generateValue: true
       - key: OTP_HASH_SECRET
         generateValue: true
+      - key: ANALYTICS_ENABLED
+        sync: false
+      - key: ADMIN_DASHBOARD_CODE
+        sync: false
+      - key: IP_LOOKUP_PROVIDER
+        sync: false
+      - key: MIXPANEL_TOKEN
+        sync: false

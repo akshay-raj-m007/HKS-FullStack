@@ -17,6 +17,8 @@ const env = {
   JWT_ACCESS_SECRET: randomBytes(48).toString("hex"),
   OTP_HASH_SECRET: randomBytes(48).toString("hex"),
   PAYMENT_PROVIDER: "mock",
+  // Browser tests use strict API mocks; a developer's local opt-in must not leak in.
+  VITE_ANALYTICS_ENABLED: "false",
   API_PROXY_TARGET: "http://localhost:4001",
 };
 mkdirSync(root + "test-results", { recursive: true });
