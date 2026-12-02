@@ -25,6 +25,7 @@ import { authRoutes } from "./routes/auth.js";
 import { apiRoutes } from "./routes/api.js";
 import { db } from "./repositories/db.js";
 import { assistantRoutes } from "./assistant/routes.js";
+import { insightsRoutes } from "./analytics/routes.js";
 import type { AssistantModel } from "./assistant/model.js";
 export const logger = pino({
   enabled: env.NODE_ENV !== "test",
@@ -90,13 +91,16 @@ export function createApp(
       methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     }),
   );
+  const apiLimit = rateLimit(store, "api", 300, 60000);
   app.use(
     "/api",
     (_req, res, next) => {
       res.setHeader("Cache-Control", "no-store");
       next();
     },
-    rateLimit(store, "api", 300, 60000),
+    // Analytics has its own limits, so it never spends the application's quota.
+    (req, res, next) =>
+      /^\/insights(\/|$)/i.test(req.path) ? next() : apiLimit(req, res, next),
   );
   app.post(
     "/api/payments/webhook",
@@ -134,6 +138,10 @@ export function createApp(
       );
     next();
   });
+  app.use(
+    "/api/insights",
+    insightsRoutes(store, (message) => logger.warn(message)),
+  );
   // Authenticate before buffering images. This router owns its bounded parsers;
   // existing API JSON/body contracts keep their original 16 KiB limit.
   app.use(

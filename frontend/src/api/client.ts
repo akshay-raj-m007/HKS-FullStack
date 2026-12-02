@@ -1,7 +1,11 @@
 import type { User } from "../types";
 import { ApiError } from "./error";
 export { ApiError } from "./error";
-const base = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+export const apiBase = (import.meta.env.VITE_API_URL || "/api").replace(
+  /\/$/,
+  "",
+);
+const base = apiBase;
 let accessToken: string | null = null;
 let refreshPromise: Promise<Session> | null = null;
 let sessionVersion = 0;
@@ -16,6 +20,8 @@ export interface Session {
   user: User;
   accessToken: string;
 }
+/** Read-only; for background requests that must not trigger refresh or sign-out. */
+export const currentAccessToken = () => accessToken;
 export const setAccessToken = (token: string | null, userId?: string) => {
   sessionVersion++;
   refreshPromise = null;

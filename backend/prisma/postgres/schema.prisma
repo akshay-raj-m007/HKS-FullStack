@@ -216,3 +216,31 @@ model WebhookEvent {
   eventKey  String   @unique
   createdAt DateTime @default(now())
 }
+
+/// Owner-only visit analytics. Deliberately has no relations, so existing
+/// tables and cleanup scripts are unaffected.
+model VisitorEvent {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  visitorId   String
+  sessionId   String
+  userId      String?
+  path        String
+  referrer    String?
+  ip          String?
+  country     String?
+  region      String?
+  city        String?
+  isp         String?
+  userAgent   String
+  browser     String
+  os          String
+  deviceType  String
+  deviceBrand String?
+  deviceModel String?
+  network     String?
+  details     Json
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+}

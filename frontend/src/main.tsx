@@ -3,6 +3,7 @@ import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
+import { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
@@ -27,6 +28,8 @@ import { OrderDetailPage } from "./features/orders/OrderDetailPage";
 import { Empty } from "./components/ui";
 import "./styles.css";
 import { AskLoopPage } from "./features/assistant/AskLoopPage";
+import { SiteExtras } from "./features/insights/SiteExtras";
+const InsightsPage = lazy(() => import("./features/insights/InsightsPage"));
 const Router =
   import.meta.env.VITE_ROUTER_MODE === "hash" ? HashRouter : BrowserRouter;
 const client = new QueryClient({
@@ -60,6 +63,14 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="/" element={<Navigate to="/providers" replace />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/verify" element={<LoginPage />} />
+          <Route
+            path="/insights"
+            element={
+              <Suspense fallback={null}>
+                <InsightsPage />
+              </Suspense>
+            }
+          />
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/ask" element={<AskLoopPage />} />
@@ -84,6 +95,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             }
           />
         </Routes>
+        <SiteExtras />
       </AuthProvider>
     </Router>
   </QueryClientProvider>,

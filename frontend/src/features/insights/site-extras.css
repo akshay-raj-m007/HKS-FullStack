@@ -1,0 +1,22 @@
+.site-extras {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px 6px;
+  font-size: 10px;
+  color: #778078;
+  text-align: center;
+}
+.owner-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  opacity: 0.7;
+}
+.owner-entry:hover,
+.owner-entry:focus-visible {
+  opacity: 1;
+}
